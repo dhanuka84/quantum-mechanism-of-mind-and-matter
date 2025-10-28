@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Final Fixed Collapsible, Color-Coded Mind Map</title>
+    <style>
+        body {
+            /* Set background to white/light for the "blank page" feel */
+            background-color: #ffffff; 
+            padding: 20px;
+        }
+        .mind-map {
+            list-style-type: none;
+            padding-left: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+        /* Hide only nested sub-lists by default; top UL is shown */
+        .mind-map ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .mind-map li {
+            position: relative;
+            padding: 5px 10px; /* Added vertical padding for background color */
+            margin-top: 8px;
+            margin-bottom: 8px; /* Spacing between blocks */
+            border-left: 4px solid transparent; /* Increased border size for visibility */
+            border-radius: 4px; /* Optional: adds soft corners */
+        }
+
+        /* --- Color Definitions for Hierarchy --- */
+        
+        /* Level 1: Root Node */
+        .root-node {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #4CAF50; /* Green Text */
+            margin-bottom: 15px;
+            padding-left: 0;
+            background: none;
+            border-left: none;
+        }
+        
+        /* Level 2: Primary Sections (Blue Text, Light Blue Background) */
+        .level-2-node {
+            font-weight: bold;
+            color: #2196F3;
+            background-color: #E3F2FD; 
+            margin-top: 15px;
+            border-left-color: #2196F3;
+        }
+        
+        /* Level 3: Secondary Nodes (Orange Text, Light Orange Background) */
+        .level-3-node {
+            font-weight: 600;
+            color: #FF9800;
+            background-color: #FFF3E0;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-left-color: #FF9800;
+        }
+        
+        /* Level 4: Leaf Nodes (Purple Text, No Background) */
+        .level-3-node > .nested > li {
+            font-style: italic;
+            color: #9C27B0; 
+            background: none; 
+            border-left: none;
+            padding-left: 25px;
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        /* --- Collapsible Functionality Styles --- */
+        .collapsible-trigger {
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            outline: none;
+        }
+        .collapsible-trigger:focus {
+            box-shadow: 0 0 0 2px rgba(33,150,243,0.35);
+            border-radius: 6px;
+        }
+        .caret {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: inherit;
+            width: 1em;
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* Controls */
+        .controls {
+            margin-bottom: 15px;
+        }
+        .controls button {
+            margin-right: 8px;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            background: #f7f7f7;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .controls button:hover {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="expandAll" type="button">Expand all</button>
+        <button id="collapseAll" type="button">Collapse all</button>
+    </div>
+
+    <ul class="mind-map">
+        <li class="root-node">Buddha's Teachings on Pratityas: Physics, Karma, Nirvana
+            <ul>
+                <li class="level-2-node">
+                    <span class="collapsible-trigger">
+                        <span class="caret">+</span>
+                        Pratityasamuppada (Conditional Origination)
+                    </span>
+                    <ul class="nested">
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                The Mechanism (12 links)
+                            </span>
+                            <ul class="nested">
+                                <li>Avijja (Ignorance)</li>
+                                <li>Sankhara (Volitional formations)</li>
+                                <li>Vinnana (Consciousness)</li>
+                                <li>Nama-Rupa (Mind and Matter)</li>
+                                <li>Salayatana (Six sense bases)</li>
+                                <li>Phassa (Contact)</li>
+                                <li>Vedana (Feeling)</li>
+                                <li>Tanha (Craving)</li>
+                                <li>Upadana (Clinging/Grasping)</li>
+                                <li>Bhava (Becoming/Process of existing)</li>
+                                <li>Jati (Birth)</li>
+                                <li>Jara-marana (Aging and Death)</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                The Formula
+                            </span>
+                            <ul class="nested">
+                                <li>When X is, Y is</li>
+                                <li>When X arises, Y arises</li>
+                                <li>When X is not, Y is not</li>
+                                <li>When X ceases, Y ceases</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Physics Analogy
+                            </span>
+                            <ul class="nested">
+                                <li>Relativity (Dependence of time/space/events)</li>
+                                <li>Quantum Mechanics (Probabilistic reality/wave-particle duality)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="level-2-node">
+                    <span class="collapsible-trigger">
+                        <span class="caret">+</span>
+                        Abhidharma's 24 Pratityas (Causal Relations)
+                    </span>
+                    <ul class="nested">
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                The 24 Pratityas (Brief List)
+                            </span>
+                            <ul class="nested">
+                                <li>Hetu Pratitya (Root Condition)</li>
+                                <li>Arammana Pratitya (Object Condition)</li>
+                                <li>Adhipati Pratitya (Dominance Condition)</li>
+                                <li>Anantara Pratitya (Contiguity/Immediate Condition)</li>
+                                <li>Samanantara Pratitya (Co-immediacy)</li>
+                                <li>Sahagata Pratitya (Co-existence)</li>
+                                <li>Aññamañña Pratitya (Reciprocity/Mutuality)</li>
+                                <li>Nissaya Pratitya (Dependence)</li>
+                                <li>Upanissaya Pratitya (Sufficient Dependence)</li>
+                                <li>Purejata Pratitya (Pre-existence)</li>
+                                <li>Pacchaajata Pratitya (Post-existence)</li>
+                                <li>Aasevana Pratitya (Repetition)</li>
+                                <li>Kamma Pratitya (Karma)</li>
+                                <li>Vipaka Pratitya (Result)</li>
+                                <li>Aahara Pratitya (Nutriment)</li>
+                                <li>Indriya Pratitya (Control/Faculty)</li>
+                                <li>Jhaana Pratitya (Jhana/Concentration)</li>
+                                <li>Magga Pratitya (Path)</li>
+                                <li>Sampayutta Pratitya (Association/Concomitance)</li>
+                                <li>Vippayutta Pratitya (Dissociation)</li>
+                                <li>Atthi Pratitya (Presence)</li>
+                                <li>Natthi Pratitya (Absence)</li>
+                                <li>Vigata Pratitya (Cessation/Disappearance)</li>
+                                <li>Avigata Pratitya (Non-Cessation/Non-Disappearance)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="level-2-node">
+                    <span class="collapsible-trigger">
+                        <span class="caret">+</span>
+                        Causality & Karma
+                    </span>
+                    <ul class="nested">
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Volition (Cetanā)
+                            </span>
+                            <ul class="nested">
+                                <li>The key component of Karma</li>
+                                <li>Determines the moral quality of the action</li>
+                                <li>Intention before action (pubbacetanā)</li>
+                                <li>Intention during action (muñcacetanā)</li>
+                                <li>Intention after action (aparacetanā)</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Action (Kamma)
+                            </span>
+                            <ul class="nested">
+                                <li>Physical (Kāya)</li>
+                                <li>Verbal (Vacī)</li>
+                                <li>Mental (Mano)</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Result (Vipāka)
+                            </span>
+                            <ul class="nested">
+                                <li>The effect/fruit of the action</li>
+                                <li>Not reward/punishment - but natural consequence</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Physics Analogy
+                            </span>
+                            <ul class="nested">
+                                <li>Newton's 3rd Law (Action/Reaction)</li>
+                                <li>Conservation of Energy (Causa sui)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="level-2-node">
+                    <span class="collapsible-trigger">
+                        <span class="caret">+</span>
+                        Nibbana (Nirvana)
+                    </span>
+                    <ul class="nested">
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Nibbana is the ultimate escape from Samsara
+                            </span>
+                            <ul class="nested">
+                                <li>The unconditioned/uncreated state</li>
+                                <li>Stopping the mechanism of suffering</li>
+                                <li>Anicca, Dukkha, Anatta leads to Nibbana</li>
+                            </ul>
+                        </li>
+                        <li class="level-3-node">
+                            <span class="collapsible-trigger">
+                                <span class="caret">+</span>
+                                Two types of Nibbana
+                            </span>
+                            <ul class="nested">
+                                <li>Sa-upadisesa-nibbana (Nibbana with residue) - Attained during life</li>
+                                <li>Anupadisesa-nibbana (Nibbana without residue) - Attained after death (Parinibbana)</li>
+                                <li>This is the end goal</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const listRoot = document.querySelector('.mind-map');
+            if (!listRoot) return;
+
+            // Step 1: Initialize the structure for collapsibility
+            listRoot.querySelectorAll('li').forEach(li => {
+                const childUL = li.querySelector(':scope > ul');
+                const trigger = li.querySelector(':scope > .collapsible-trigger');
+
+                if (childUL && trigger) {
+                    // Hide nested lists by default
+                    childUL.style.display = 'none';
+
+                    // Find or ensure a caret exists
+                    let caret = trigger.querySelector('.caret');
+                    if (!caret) {
+                        caret = document.createElement('span');
+                        caret.className = 'caret';
+                        caret.textContent = '+';
+                        trigger.prepend(caret);
+                    } else {
+                        caret.textContent = '+'; // Ensure it starts collapsed
+                    }
+
+                    // A11y attributes
+                    trigger.setAttribute('tabindex', '0');
+                    trigger.setAttribute('role', 'button');
+                    trigger.setAttribute('aria-expanded', 'false');
+
+                    // Toggle handler function
+                    function toggle() {
+                        const nested = trigger.nextElementSibling;
+                        const caret = trigger.querySelector('.caret');
+                        const open = nested.style.display === 'block';
+
+                        nested.style.display = open ? 'none' : 'block';
+                        caret.textContent = open ? '+' : '−';
+                        caret.classList.toggle('caret-down', !open);
+                        trigger.setAttribute('aria-expanded', String(!open));
+                    }
+
+                    // Attach event listeners
+                    trigger.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        toggle();
+                    });
+                    trigger.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggle();
+                        }
+                    });
+                }
+            });
+
+            // Step 2: Implement Expand All/Collapse All controls
+            const expandAllBtn = document.getElementById('expandAll');
+            const collapseAllBtn = document.getElementById('collapseAll');
+
+            function performAction(expand) {
+                document.querySelectorAll('.collapsible-trigger').forEach(tr => {
+                    const ul = tr.nextElementSibling;
+                    const isOpen = ul && ul.style.display === 'block';
+
+                    // Click if we want to expand but it's closed OR we want to collapse but it's open
+                    if (ul && (expand ? !isOpen : isOpen)) {
+                        tr.click();
+                    }
+                });
+            }
+
+            if (expandAllBtn) {
+                expandAllBtn.addEventListener('click', () => performAction(true));
+            }
+            if (collapseAllBtn) {
+                collapseAllBtn.addEventListener('click', () => performAction(false));
+            }
+            
+            // Step 3: Automatically expand the top level to show the main categories
+            const topLevelTrigger = document.querySelector('.root-node > ul > li > .collapsible-trigger');
+            if (topLevelTrigger) {
+                topLevelTrigger.click();
+            }
+        });
+    </script>
+
+</body>
+</html>
